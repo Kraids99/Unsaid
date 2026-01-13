@@ -1,6 +1,6 @@
 <?php
 
-Class Posting
+class Posting
 {
     private $db;
     private $table = 'posting';
@@ -14,7 +14,7 @@ Class Posting
     public function createPosting($user_id, $content, $photo_posting)
     {
         $query = "INSERT INTO {$this->table} (user_id, content, photo_posting, created_at) VALUES (?, ?, ?, NOW())";
-        
+
         $stmt = $this->db->prepare($query);
 
         return $stmt->execute([$user_id, $content, $photo_posting]);
@@ -28,6 +28,17 @@ Class Posting
         $stmt = $this->db->prepare($query);
 
         return $stmt->execute([$content, $photo_posting, $id]);
+    }
+
+    // get Posting by id
+    public function getPostingById($id)
+    {
+        $query = "SELECT * FROM {$this->table} WHERE id = ?";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     // get Posting by user_id
